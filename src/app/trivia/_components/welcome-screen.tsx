@@ -4,11 +4,13 @@ import { ThemeToggle } from "@/src/app/theme/theme-toggle";
 import { Button } from "@/src/components/ui/button";
 import { GameLogo } from "@/src/components/game-logo";
 import { copy } from "@/src/lib/constants/copy";
+import { pluralize } from "@/src/lib/helpers/pluralize";
 import { SignOutButton } from "./sign-out-button";
 
 export function WelcomeScreen({
   isAdmin,
-}: Readonly<{ isAdmin: boolean }>) {
+  streak,
+}: Readonly<{ isAdmin: boolean; streak: number }>) {
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center gap-8 px-4 py-12 text-center">
       <div className="absolute top-4 right-4 flex items-center gap-2">
@@ -34,6 +36,14 @@ export function WelcomeScreen({
             <span className="text-primary">{copy.welcome.titleAccent}</span>
           </h1>
           <p className="text-muted-foreground">{copy.welcome.tagline}</p>
+          {streak > 0 && (
+            <p className="font-heading text-lg font-bold text-primary">
+              {copy.welcome.streakLabel.replace(
+                "{days}",
+                pluralize(streak, "day"),
+              )}
+            </p>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-4">

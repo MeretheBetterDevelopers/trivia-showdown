@@ -12,6 +12,7 @@ export const copy = {
     titlePrefix: "Trivia",
     titleAccent: "Showdown",
     tagline: "Test your knowledge against the clock and your friends.",
+    streakLabel: "🔥 {days} streak",
     startButton: "Start",
     leaderboardButton: "Leaderboard",
     settingsLabel: "Settings",
